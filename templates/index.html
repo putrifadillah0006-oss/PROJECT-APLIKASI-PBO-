@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        var p = localStorage.getItem('dompetku-tema') || 'auto';
+        var g = p === 'gelap' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.tema = g ? 'gelap' : 'terang';
+      } catch (e) { }
+    })();
+  </script>
+  <meta name="theme-color" content="#7A4A94">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DompetKu">
+  <title>DompetKu - Aplikasi Keuangan Pribadi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    :root {
+      --shell: #7A4A94;
+      --aktif: #9566B0;
+      --aksen: #FFC1DD;
+      --ungu: #7B4B8A;
+      --gelap: #2A1A40;
+      --kartu: #F7ECF9;
+      --kartu2: #F3E3F3;
+      --garis: #E4C6E4;
+      --muted: #8A7599;
+      --masuk: #B56FB5;
+      --keluar: #E4609B;
+      --upd: #A66BB8;
+      --clear: #A99BB5;
+      --teks: #2A1A40;
+      --judul: #7B4B8A;
+      --surface: #fff;
+      --panel1: #fff;
+      --panel2: #FFFAFD;
+      --zebra: #FBF3FA;
+      --hover: #f1dff3;
+      --bg1: #FBE0EF;
+      --bg2: #E3D0F5;
+      --bub1: #F6B8DA;
+      --bub2: #D7B2F0;
+      --app1: #7F4F99;
+      --app2: #6C3F88;
+      --edge: #d9b7dc;
+      --appsh: #5b2c8655;
+      --pill1: #F3E3F3;
+      --pill2: #FBE0EF;
+      --tip: #2A1A40;
+      --line: #7B4B8A;
+      --grid: #E2CBE6;
+      --axis: #7B4B8A;
+      color-scheme: light
+    }
+
+    :root[data-tema="gelap"] {
+      --teks: #F1E6F8;
+      --judul: #E2C3F5;
+      --kartu: #2E1A4A;
+      --kartu2: #3B2461;
+      --garis: #4C3475;
+      --muted: #B9A5CF;
+      --clear: #6E5C8A;
+      --surface: #251340;
+      --panel1: #1F1033;
+      --panel2: #1A0D2E;
+      --zebra: #291645;
+      --hover: #3A2560;
+      --bg1: #150A28;
+      --bg2: #2A1850;
+      --bub1: #6A2A66;
+      --bub2: #3B2A7A;
+      --app1: #4A2866;
+      --app2: #3A1E54;
+      --edge: #2B1745;
+      --appsh: #00000088;
+      --pill1: #3B2461;
+      --pill2: #4A2A60;
+      --tip: #5B3A85;
+      --line: #C9A0F5;
+      --grid: #43306A;
+      --axis: #CDB4EA;
+      color-scheme: dark
+    }
+
+    body {
+      font: 14px 'Segoe UI', Arial, sans-serif;
+      color: var(--teks);
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--bg1), var(--bg2))
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s;
+      width: 100%
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px)
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      background: var(--surface);
+      outline: 0;
+      transition: .15s
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--masuk);
+      box-shadow: 0 0 0 3px #b56fb533
+    }
+
+    .tglw {
+      position: relative
+    }
+
+    .tglw>input:first-child {
+      padding-right: 38px
+    }
+
+    .tglbtn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px 6px
+    }
+
+    .tglnat {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0;
+      pointer-events: none;
+      padding: 0 !important;
+      border: 0 !important
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin: 8px 0 3px
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(.92)
+      }
+    }
+
+    @keyframes shake {
+      25% {
+        transform: translateX(-8px)
+      }
+
+      75% {
+        transform: translateX(8px)
+      }
+    }
+
+    .shake {
+      animation: shake .35s
+    }
+
+    @keyframes mel {
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    /* login */
+    #login {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #C584B8, #F6D6F6 55%, #12123A)
+    }
+
+    .lg {
+      display: flex;
+      gap: 4px;
+      width: auto;
+      height: auto;
+      align-items: center
+    }
+
+    .lcard {
+      flex: none;
+      width: 340px;
+      background: linear-gradient(160deg, #EBD3EB, #E4C6E4);
+      border: 1px solid #F3E3F3;
+      padding: 26px 28px 22px;
+      border-radius: 28px;
+      box-shadow: 0 6px 0 #E0C0DC, 0 10px 0 #DDBAD8, 0 14px 0 #D9B4D2, 0 24px 30px #7a4a9440;
+      animation: pop .4s
+    }
+
+    .lcard h1 {
+      color: var(--ungu);
+      text-align: center;
+      font-size: 24px
+    }
+
+    .lcard .hal {
+      text-align: center;
+      font-style: italic;
+      color: #5A3A66;
+      margin: 6px 0 16px;
+      font-size: 13px
+    }
+
+    .pinw {
+      position: relative
+    }
+
+    .pinw button {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-size: 16px
+    }
+
+    .lill {
+      flex: none;
+      width: 305px;
+      height: 337px;
+      background: none;
+      border-radius: 0;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .lill canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: flo 6s ease-in-out infinite;
+      filter: drop-shadow(0 18px 24px #1a0d3866)
+    }
+
+    @keyframes flo {
+      50% {
+        transform: translateY(-7px)
+      }
+    }
+
+    @media(max-width:760px) {
+      .lill {
+        display: none
+      }
+
+      .lcard {
+        width: 90vw
+      }
+    }
+
+    .go {
+      width: 100%;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #9C6AA8, #2A1A40);
+      box-shadow: 0 6px 14px #2a1a4044;
+      transition: .2s
+    }
+
+    .go:hover {
+      filter: brightness(1.15);
+      transform: translateY(-1px)
+    }
+
+    #lupa {
+      margin-top: 12px;
+      display: block;
+      width: 100%;
+      text-align: center;
+      border: 0;
+      background: none;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--gelap)
+    }
+
+    #lupa:hover {
+      color: #8A3FA8
+    }
+
+    /* app */
+    #app {
+      position: fixed;
+      inset: 22px;
+      background: linear-gradient(160deg, var(--app1), var(--app2));
+      border-radius: 36px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 10px 0 var(--edge), 0 26px 50px var(--appsh);
+      animation: pop .4s
+    }
+
+    #side {
+      width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #fff;
+      overflow-y: auto;
+      min-height: 0
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 2px 4px 16px
+    }
+
+    #side nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: none;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: .2s
+    }
+
+    #side nav button:hover {
+      background: #8756A1;
+      padding-left: 22px
+    }
+
+    #side nav button.on {
+      background: var(--aktif);
+      font-weight: 700;
+      box-shadow: inset 4px 0 var(--aksen)
+    }
+
+    #bOut {
+      margin-top: auto;
+      flex: none;
+      background: var(--keluar);
+      padding: 11px
+    }
+
+    #panel {
+      flex: 1;
+      background: linear-gradient(180deg, var(--panel1), var(--panel2));
+      border-radius: 28px;
+      padding: 16px 22px;
+      overflow: auto;
+      min-width: 0
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px
+    }
+
+    .pill {
+      background: linear-gradient(90deg, var(--pill1), var(--pill2));
+      color: var(--judul);
+      font-style: italic;
+      font-size: 15px;
+      padding: 9px 18px;
+      border-radius: 18px
+    }
+
+    .sp {
+      flex: 1
+    }
+
+    #bell {
+      border: 0;
+      background: none;
+      font-size: 20px;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #bell:hover {
+      transform: rotate(18deg) scale(1.2)
+    }
+
+    .who {
+      text-align: right;
+      cursor: pointer;
+      line-height: 1.3
+    }
+
+    .who b {
+      font-size: 13px
+    }
+
+    .who small {
+      display: block;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 11px
+    }
+
+    .av {
+      border-radius: 50%;
+      background: #C584B8;
+      border: 2px solid var(--aksen);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .av:hover {
+      transform: scale(1.08)
+    }
+
+    .page {
+      display: none
+    }
+
+    .page.on {
+      display: block;
+      animation: fade .35s
+    }
+
+    .dash {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 14px
+    }
+
+    @media(max-width:1000px) {
+      .dash {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .kartu {
+      background: var(--kartu);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px #7b4b8a14;
+      transition: box-shadow .2s
+    }
+
+    .kartu:hover {
+      box-shadow: 0 10px 24px #7b4b8a26
+    }
+
+    h3 {
+      font-size: 15px
+    }
+
+    .hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    .hd select {
+      width: auto;
+      padding: 5px 10px
+    }
+
+    .sum {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px
+    }
+
+    .sc {
+      border-radius: 20px;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: .2s;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 14px #7b4b8a33
+    }
+
+    .sc:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px #7b4b8a44
+    }
+
+    .sc small {
+      font-weight: 700;
+      font-size: 12px
+    }
+
+    .sc b {
+      display: block;
+      font-size: 17px;
+      margin-top: 4px
+    }
+
+    .sc span {
+      font-size: 26px
+    }
+
+    .cw {
+      position: relative;
+      height: 300px
+    }
+
+    #chart {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    #tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--tip);
+      color: #fff;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity .15s;
+      white-space: nowrap;
+      z-index: 2
+    }
+
+    .leg {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .leg i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin: 0 4px 0 10px
+    }
+
+    .notif {
+      background: linear-gradient(135deg, #8B5AA0, #6B3F86);
+      color: #fff;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px #7b4b8a44
+    }
+
+    #emot {
+      font-size: 38px;
+      transition: .3s
+    }
+
+    .notif:hover #emot {
+      transform: scale(1.25) rotate(-8deg)
+    }
+
+    .notif p {
+      font-size: 12px;
+      color: #EBD7F0;
+      margin: 3px 0 8px
+    }
+
+    .mini {
+      width: auto;
+      padding: 5px 14px;
+      background: var(--aksen);
+      color: var(--gelap);
+      font-size: 12px
+    }
+
+    .kal {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center
+    }
+
+    .kal b {
+      font-size: 11px;
+      padding: 4px 0;
+      background: var(--kartu2);
+      border-radius: 6px
+    }
+
+    .hari {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 0;
+      background: var(--surface);
+      cursor: pointer;
+      transition: .15s;
+      font-size: 12px
+    }
+
+    .hari:hover {
+      color: #2A1A40;
+      background: var(--aksen);
+      transform: scale(1.12)
+    }
+
+    .hari.masuk {
+      background: var(--masuk);
+      color: #fff
+    }
+
+    .hari.keluar {
+      background: var(--keluar);
+      color: #fff
+    }
+
+    .hari.campur {
+      background: var(--ungu);
+      color: #fff
+    }
+
+    .hari.ini {
+      outline: 2px dashed var(--judul);
+      outline-offset: 1px
+    }
+
+    .hari.pilih {
+      outline: 2px solid var(--teks);
+      outline-offset: 1px;
+      font-weight: 700
+    }
+
+    .nv {
+      border: 0;
+      background: var(--kartu2);
+      border-radius: 8px;
+      width: 28px;
+      height: 26px;
+      cursor: pointer
+    }
+
+    .nv:hover {
+      background: var(--garis)
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: .15s;
+      animation: fade .3s
+    }
+
+    .item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 3px 10px #7b4b8a22
+    }
+
+    .item i {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      color: #fff;
+      text-align: center;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 24px
+    }
+
+    .item small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .item em {
+      margin-left: auto;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 13px
+    }
+
+    #hl {
+      max-height: 190px;
+      overflow: auto
+    }
+
+    .trx {
+      display: flex;
+      gap: 14px;
+      height: 100%
+    }
+
+    @media(max-width:1000px) {
+      .trx {
+        flex-direction: column
+      }
+    }
+
+    .form {
+      width: 272px;
+      flex: none
+    }
+
+    .tbl {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column
+    }
+
+    .form .btn {
+      margin-top: 6px
+    }
+
+    #editTag,
+    #tEditTag {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--judul);
+      margin-bottom: 4px
+    }
+
+    .bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+      flex-wrap: wrap
+    }
+
+    .bar input {
+      width: 190px
+    }
+
+    .bar select {
+      width: auto
+    }
+
+    .tw {
+      overflow: auto;
+      border-radius: 14px;
+      background: var(--surface);
+      max-height: 560px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--garis);
+      padding: 9px 8px;
+      text-align: left
+    }
+
+    td {
+      padding: 8px;
+      border-top: 1px solid var(--kartu2)
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: .12s
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--zebra)
+    }
+
+    tbody tr:hover {
+      background: var(--hover)
+    }
+
+    tbody tr.sel {
+      background: var(--masuk) !important;
+      color: #fff
+    }
+
+    .bd {
+      padding: 2px 9px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 11px
+    }
+
+    .r {
+      text-align: right
+    }
+
+    .c {
+      text-align: center
+    }
+
+    .set {
+      max-width: 460px;
+      margin: 24px auto;
+      text-align: center
+    }
+
+    .set .av {
+      margin: 12px auto;
+      cursor: default
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+      animation: mel 9s ease-in-out infinite
+    }
+
+    body::before {
+      width: 240px;
+      height: 240px;
+      right: -30px;
+      top: -70px;
+      background: var(--bub1)
+    }
+
+    body::after {
+      width: 270px;
+      height: 270px;
+      left: -120px;
+      bottom: -110px;
+      background: var(--bub2);
+      animation-delay: -4s
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--garis);
+      border-radius: 8px
+    }
+
+    /* modal & toast */
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: #2a1a4088;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      animation: fade .2s
+    }
+
+    .md {
+      background: var(--kartu);
+      border-radius: 22px;
+      padding: 22px;
+      width: min(390px, 92vw);
+      animation: pop .25s
+    }
+
+    .md .isi {
+      margin: 8px 0;
+      font-size: 13px;
+      white-space: pre-line
+    }
+
+    .er {
+      color: var(--keluar);
+      font-size: 12px;
+      min-height: 16px;
+      margin-top: 6px
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    #toasts {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .toast {
+      background: var(--ungu);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px #0003;
+      max-width: 320px;
+      animation: fade .3s;
+      transition: .3s
+    }
+
+    .toast.err {
+      background: var(--keluar)
+    }
+
+    .toast.warn {
+      background: #d98b3a
+    }
+
+    .toast.out {
+      opacity: 0;
+      transform: translateX(30px)
+    }
+
+    #login {
+      --teks: #2A1A40;
+      --judul: #7B4B8A;
+      --garis: #E4C6E4;
+      --surface: #fff;
+      --muted: #8A7599;
+      color: #2A1A40;
+      color-scheme: light
+    }
+
+    .tema {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px
+    }
+
+    .tema button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 6px;
+      border: 2px solid var(--garis);
+      border-radius: 16px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .tema button span {
+      font-size: 22px;
+      line-height: 1
+    }
+
+    .tema button small {
+      font-weight: 400;
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    .tema button:hover {
+      transform: translateY(-2px);
+      border-color: var(--masuk)
+    }
+
+    .tema button.on {
+      border-color: var(--masuk);
+      background: var(--kartu2);
+      color: var(--judul);
+      box-shadow: 0 0 0 3px #b56fb533
+    }
+
+    .tgt {
+      margin-bottom: 12px
+    }
+
+    .tg-kosong {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .tg-kosong>div {
+      flex: 1
+    }
+
+    .tg-ik {
+      font-size: 34px;
+      line-height: 1
+    }
+
+    .pbar {
+      height: 16px;
+      border-radius: 99px;
+      background: var(--garis);
+      overflow: hidden;
+      margin: 4px 0 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--masuk), var(--keluar));
+      transition: width .9s cubic-bezier(.2, .8, .2, 1);
+      position: relative;
+      overflow: hidden
+    }
+
+    .pbar i::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 30%, #ffffff55 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: kilau 2.4s ease-in-out infinite
+    }
+
+    @keyframes kilau {
+      to {
+        transform: translateX(100%)
+      }
+    }
+
+    .tg-stat {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center
+    }
+
+    .tg-stat div {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 8px 6px
+    }
+
+    .tg-stat small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .tg-stat b {
+      font-size: 14px
+    }
+
+    .hore {
+      text-align: center;
+      padding: 28px 24px 22px;
+      width: min(400px, 92vw)
+    }
+
+    .hore .ik {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      background: linear-gradient(135deg, #F6B8DA, #B56FB5);
+      box-shadow: 0 10px 24px #7b4b8a55, 0 0 0 8px #b56fb522;
+      animation: flo 2.6s ease-in-out infinite
+    }
+
+    .hore h3 {
+      font-size: 18px;
+      color: var(--judul);
+      margin-bottom: 6px
+    }
+
+    .hore p {
+      font-size: 13.5px;
+      line-height: 1.5
+    }
+
+    .hore .sisa {
+      display: inline-block;
+      margin: 14px 0 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--keluar)
+    }
+
+    .kf {
+      position: fixed;
+      top: -16px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 21;
+      animation: jatuh linear forwards
+    }
+
+    @keyframes jatuh {
+      to {
+        transform: translateY(110vh) rotate(720deg)
+      }
+    }
+
+    .ikk {
+      display: inline-block;
+      width: 1.2em;
+      height: 1.2em;
+      vertical-align: -.25em
+    }
+  </style>
+</head>
+
+<body>
+  <div id="toasts"></div>
+
+  <!-- KOTAK LOGIN / REGISTER -->
+  <div id="login">
+    <div class="lg">
+      <div class="lcard" id="lcard">
+        <h1 id="authTitle">Masuk</h1>
+        <p class="hal" id="authSub">Masukkan nama pengguna dan PIN kamu</p>
+
+        <div id="groupNama">
+          <label style="color:#6A4A76">Nama Pengguna</label>
+          <input id="inputNama" type="text" placeholder="" autocomplete="off" style="margin-bottom:10px">
+        </div>
+
+        <label style="color:#6A4A76">PIN Rahasia</label>
+        <div class="pinw">
+          <input id="pin" type="password" placeholder="••••" autocomplete="off" maxlength="6">
+          <button id="mata" title="Tampilkan / sembunyikan PIN" type="button">
+            <svg width="16" height="22" viewBox="0 0 14 22">
+              <path d="M3 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#2A1A40" stroke-width="2" />
+              <rect y="9" width="14" height="12" fill="#2A1A40" />
+              <circle cx="7" cy="14" r="1.8" fill="#E4C6E4" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tambahan input khusus Register -->
+        <div id="extraRegister" class="hidden" style="margin-top:10px">
+          <label style="color:#6A4A76">Pertanyaan Keamanan (Lupa PIN)</label>
+          <input id="inputTanya" type="text" placeholder="Contoh: Makanan kesukaan?" autocomplete="off"
+            style="margin-bottom:10px">
+          <label style="color:#6A4A76">Jawaban Keamanan</label>
+          <input id="inputJawab" type="text" placeholder="Jawaban rahasia" autocomplete="off">
+        </div>
+
+        <button class="go" id="bMasuk">Buka Aplikasi</button>
+        <button id="lupa" type="button">Lupa PIN?</button>
+
+        <div style="margin-top:14px; text-align:center; font-size:13px">
+          <span id="authSwitchText">Belum punya akun?</span>
+          <button id="authSwitchBtn" type="button"
+            style="background:none; border:0; color:#7B4B8A; font-weight:700; cursor:pointer; text-decoration:underline; margin-left:4px">Daftar
+            di sini</button>
+        </div>
+      </div>
+      <div class="lill"><canvas id="illCv"></canvas></div>
+    </div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="kbBadan" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset="1" stop-color="#F3E3F3" />
+      </linearGradient>
+      <linearGradient id="kbTutup" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F0709F" />
+        <stop offset="1" stop-color="#E4609B" />
+      </linearGradient>
+      <symbol id="ikKantong" viewBox="0 0 100 100">
+        <path d="M36 43C20 54 9 70 13 82c4 10 22 12 37 12s33-2 37-12c4-12-7-28-23-39z" fill="url(#kbBadan)"
+          stroke="#E4C6E4" stroke-width="1.5" />
+        <path d="M28 12c4-2 8 4 12 6 5-6 15-6 20 0 4-2 8-8 12-6 1 10-2 18-6 24H34c-4-6-7-14-6-24z"
+          fill="url(#kbTutup)" />
+        <rect x="31" y="34" width="38" height="9" rx="4.5" fill="#D04A88" />
+        <path d="M58 62c0-6-16-7-16 0s16 6 16 14-16 7-16 1" fill="none" stroke="#E4609B" stroke-width="5"
+          stroke-linecap="round" />
+        <path d="M50 53v34" stroke="#E4609B" stroke-width="5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ikTarget" viewBox="0 0 100 100" fill="none" stroke="#E4609B" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M78.5 37.5A34 34 0 1 1 68.5 27.5" stroke-width="6" />
+        <path d="M66.8 45.1A20 20 0 1 1 60.9 39.2" stroke-width="6" />
+        <circle cx="50" cy="56" r="8" fill="#E4609B" stroke="none" />
+        <path d="M54 52L76 30" stroke-width="5" />
+        <path d="M70 22l3-8 6 4 7-2-2 8-5 6z" fill="#E4609B" stroke-width="2" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- DASHBOARD UTAMA -->
+  <div id="app" class="hidden">
+    <aside id="side">
+      <div class="logo"><canvas id="logoCv" style="width:44px;height:48px"></canvas>DompetKu</div>
+      <nav>
+        <button data-p="beranda">🏠&nbsp;&nbsp; Beranda</button>
+        <button data-p="transaksi">📋&nbsp;&nbsp; Transaksi</button>
+        <button data-p="tabungan"><svg class="ikk">
+            <use href="#ikKantong" />
+          </svg>&nbsp;&nbsp; Tabungan</button>
+        <button data-p="pengaturan">⚙️&nbsp;&nbsp; Pengaturan</button>
+      </nav>
+      <button class="btn" id="bOut">🚪&nbsp; Log Out</button>
+    </aside>
+    <main id="panel">
+      <header>
+        <div class="pill" id="sapa"></div>
+        <div class="sp"></div>
+        <button id="bell" title="Notifikasi">🔔</button>
+        <div class="who" id="who"><b id="nmTop"></b><small id="stTop"></small></div>
+        <div class="av" id="avTop" style="width:40px;height:40px"></div>
+      </header>
+
+      <section class="page" id="p-beranda">
+        <div class="dash">
+          <div>
+            <div class="hd">
+              <h3>Ringkasan Aktivitas Keuangan</h3><select id="periode" title="Periode ringkasan"></select>
+            </div>
+            <div class="sum">
+              <div class="sc" style="background:var(--ungu)">
+                <div><small>Total Saldo</small><b id="vSaldo">Rp 0</b></div><span>💼</span>
+              </div>
+              <div class="sc" style="background:var(--masuk)">
+                <div><small>Total Pemasukan</small><b id="vMasuk">Rp 0</b></div><span>📥</span>
+              </div>
+              <div class="sc" style="background:var(--keluar)">
+                <div><small>Total Pengeluaran</small><b id="vKeluar">Rp 0</b></div><span>📤</span>
+              </div>
+            </div>
+            <p class="leg" id="vTarikNote" style="margin:-2px 0 10px"></p>
+            <div class="kartu">
+              <div class="hd">
+                <h3>Tren Pergerakan Keuangan</h3><span class="leg"><i style="background:var(--line)"></i>Pemasukan<i
+                    style="background:var(--keluar)"></i>Pengeluaran</span>
+              </div>
+              <div class="cw"><canvas id="chart"></canvas>
+                <div id="tip"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="notif">
+              <div id="emot">😊</div>
+              <div><b id="nJudul"></b>
+                <p id="nIsi"></p><button class="btn mini" id="bLihat">Lihat Transaksi</button>
+              </div>
+            </div>
+            <div class="kartu" style="margin-bottom:12px">
+              <div class="hd">
+                <h3>Kalender Transaksi</h3><span><button class="nv" id="kPrev">‹</button> <b id="kJudul"
+                    style="font-size:12px;display:inline-block;min-width:105px;text-align:center"></b> <button
+                    class="nv" id="kNext">›</button></span>
+              </div>
+              <div class="kal" id="kGrid"></div>
+              <div class="leg" style="margin-top:8px"><i style="background:var(--masuk);margin-left:0"></i>Pemasukan<i
+                  style="background:var(--keluar)"></i>Pengeluaran<i style="background:var(--ungu)"></i>Keduanya</div>
+            </div>
+            <div class="kartu">
+              <div class="hd">
+                <h3><span id="hJudul">Transaksi Hari Ini</span> <small id="hJml"
+                    style="color:var(--muted);font-weight:400">(0)</small></h3>
+              </div>
+              <div id="hl"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p-transaksi">
+        <div class="trx">
+          <div class="kartu form">
+            <h3 style="margin-bottom:6px">Form Input Transaksi</h3>
+            <div id="editTag" class="hidden"></div>
+            <label>Jenis Transaksi:</label><select id="fJenis">
+              <option>Pemasukan</option>
+              <option selected>Pengeluaran</option>
+            </select>
+            <label>Kategori:</label><input id="fKat">
+            <label>Nominal (Rp):</label><input id="fNom" inputmode="decimal">
+            <label>Tanggal Transaksi:</label><div class="tglw"><input id="fTgl" type="text" inputmode="numeric" placeholder="dd-mm-yyyy" maxlength="10" autocomplete="off"><button type="button" class="tglbtn" data-for="fTgl" title="Pilih tanggal">📅</button><input type="date" class="tglnat" tabindex="-1" aria-hidden="true"></div>
+            <label>Keterangan:</label><input id="fKet">
+            <div style="margin-top:10px"></div>
+            <button class="btn" id="bSimpan" style="background:var(--ungu)">💾&nbsp; Simpan Baru</button>
+            <button class="btn" id="bUpdate" style="background:var(--upd)">✏️&nbsp; Update / Edit</button>
+            <button class="btn" id="bHapus" style="background:var(--keluar)">🗑️&nbsp; Hapus Data</button>
+            <button class="btn" id="bClear" style="background:var(--clear)">🔄&nbsp; Clear / Reset Form</button>
+          </div>
+          <div class="kartu tbl">
+            <div class="bar"><b>🔍 Cari:</b><input id="cari" placeholder="Kategori / keterangan…"><b>📅
+                Bulan:</b><select id="fBulan"></select><span class="sp"></span>
+              <a class="btn" href="/api/export"
+                style="background:#8E6FA8;text-decoration:none;text-align:center;width:auto">📊&nbsp; Export Excel</a>
+            </div>
+            <h3 style="margin-bottom:8px">Riwayat Transaksi <small style="font-weight:400;color:var(--muted)">(klik
+                baris untuk Edit/Hapus)</small></h3>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="c">No</th>
+                    <th class="c">Jenis</th>
+                    <th>Kategori</th>
+                    <th class="r">Nominal</th>
+                    <th class="c">Tanggal</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="tb"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p-tabungan">
+        <div class="sum">
+          <div class="sc" style="background:var(--ungu)">
+            <div><small>Total Tabungan</small><b id="tTotal">Rp 0</b></div><span><svg class="ikk">
+                <use href="#ikKantong" />
+              </svg></span>
+          </div>
+          <div class="sc" style="background:var(--masuk)">
+            <div><small>Total Setoran</small><b id="tSetor">Rp 0</b></div><span>📥</span>
+          </div>
+          <div class="sc" style="background:var(--keluar)">
+            <div><small>Total Penarikan</small><b id="tTarik">Rp 0</b></div><span>📤</span>
+          </div>
+        </div>
+        <p class="leg" style="margin:-2px 0 10px">💡 Uang tabungan satu kesatuan dengan saldo utama: menabung (setor)
+          mengurangi Total Saldo, menarik tabungan menambah Total Saldo.</p>
+        <div class="kartu tgt">
+          <div class="tg-kosong" id="tgKosong">
+            <span class="tg-ik">🎯</span>
+            <div><b>Belum ada target menabung</b>
+              <p class="leg">Atur targetmu supaya makin semangat menabung!</p>
+            </div>
+            <button class="btn mini" data-tg="atur">🎯&nbsp; Atur Target</button>
+          </div>
+          <div id="tgIsi" class="hidden">
+            <div class="hd">
+              <h3><span id="tgIkon"><svg class="ikk">
+                    <use href="#ikKantong" />
+                  </svg></span> <span id="tgNama"></span></h3>
+              <span><button class="btn mini" data-tg="atur">✏️&nbsp; Atur Target</button> <button class="nv"
+                  id="bTgHapus" title="Hapus target">🗑️</button></span>
+            </div>
+            <div class="pbar"><i id="tgBar"></i></div>
+            <div class="tg-stat">
+              <div><small>Terkumpul</small><b id="tgTerkumpul">Rp 0</b></div>
+              <div><small>Target</small><b id="tgTarget">Rp 0</b></div>
+              <div><small>Sisa</small><b id="tgSisa">Rp 0</b></div>
+              <div><small>Progres</small><b id="tgPersen">0%</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="trx">
+          <div class="kartu form">
+            <h3 style="margin-bottom:6px">Form Tabungan</h3>
+            <div id="tEditTag" class="hidden"></div>
+            <label>Jenis:</label><select id="tJenis">
+              <option value="Setor">Setor (menabung)</option>
+              <option value="Tarik">Tarik (ambil tabungan)</option>
+            </select>
+            <label>Nominal (Rp):</label><input id="tNom" inputmode="decimal">
+            <label>Tanggal:</label><div class="tglw"><input id="tTgl" type="text" inputmode="numeric" placeholder="dd-mm-yyyy" maxlength="10" autocomplete="off"><button type="button" class="tglbtn" data-for="tTgl" title="Pilih tanggal">📅</button><input type="date" class="tglnat" tabindex="-1" aria-hidden="true"></div>
+            <label>Keterangan:</label><input id="tKet">
+            <div style="margin-top:10px"></div>
+            <button class="btn" id="bTSimpan" style="background:var(--ungu)">💾&nbsp; Simpan Baru</button>
+            <button class="btn" id="bTUpdate" style="background:var(--upd)">✏️&nbsp; Update / Edit</button>
+            <button class="btn" id="bTHapus" style="background:var(--keluar)">🗑️&nbsp; Hapus Data</button>
+            <button class="btn" id="bTClear" style="background:var(--clear)">🔄&nbsp; Clear / Reset Form</button>
+          </div>
+          <div class="kartu tbl">
+            <div class="bar"><span class="sp"></span>
+              <a class="btn" href="/api/tabungan/export"
+                style="background:#8E6FA8;text-decoration:none;text-align:center;width:auto">📊&nbsp; Export Excel</a>
+            </div>
+            <h3 style="margin-bottom:8px">Riwayat Tabungan <small style="font-weight:400;color:var(--muted)">(klik baris
+                untuk Edit/Hapus)</small></h3>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="c">No</th>
+                    <th class="c">Jenis</th>
+                    <th class="r">Nominal</th>
+                    <th class="c">Tanggal</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="ttb"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p-pengaturan">
+        <div class="kartu set">
+          <h3 style="text-align:left">Pengaturan Profil</h3>
+          <div class="av" id="avBig" style="width:84px;height:84px;font-size:28px"></div>
+          <h2 id="nmBig" style="color:var(--judul)"></h2>
+          <p style="color:var(--muted);font-size:12px;margin-bottom:14px">Pemilik DompetKu</p>
+          <button class="btn" id="bNama" style="background:var(--ungu);width:200px;padding:11px">⚙️&nbsp; Ganti
+            Nama</button>
+          <hr style="border:0;border-top:1px solid var(--garis);margin:18px 0">
+          <p style="text-align:left"><b style="font-size:12px">Tema Tampilan:</b></p>
+          <div class="tema" id="temaPilih" role="radiogroup" aria-label="Tema tampilan">
+            <button type="button" role="radio" aria-checked="false" data-t="terang"><span>☀️</span>Terang</button>
+            <button type="button" role="radio" aria-checked="false" data-t="gelap"><span>🌙</span>Gelap</button>
+            <button type="button" role="radio" aria-checked="false" data-t="auto"><span>🖥️</span>Otomatis<small>ikut
+                perangkat</small></button>
+          </div>
+          <p class="leg" id="temaInfo" style="text-align:left;margin-top:8px"></p>
+          <hr style="border:0;border-top:1px solid var(--garis);margin:18px 0">
+          <p style="text-align:left"><b style="font-size:12px">Status Database:</b> <i id="stSet"
+              style="color:var(--muted);font-size:12px"></i> <button class="nv" id="bCek" title="Cek ulang"
+              style="width:auto;padding:0 8px">↻</button></p>
+          <p style="text-align:left;margin-top:8px"><b style="font-size:12px">Database:</b> <i id="dbNama"
+              style="color:var(--muted);font-size:12px">-</i></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID'), pt = (s, n) => s.length <= n ? s : s.slice(0, n - 1).trimEnd() + '…';
+    const ini = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(k => k[0].toUpperCase()).join('') || 'U';
+    const p2 = n => String(n).padStart(2, '0'), fmt = (y, m, d) => `${y}-${p2(m + 1)}-${p2(d)}`;
+    const _n = new Date(), HARI = fmt(_n.getFullYear(), _n.getMonth(), _n.getDate());
+    const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+    const UNGU = '#7B4B8A', KELUAR = '#E4609B', MASUK = '#B56FB5';
+    const cs = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const S = { trx: [], sel: null, q: '', bulan: 'Semua', per: 'Semua', tgl: HARI, cal: { y: _n.getFullYear(), m: _n.getMonth() } }; let ME = {};
+    let isRegisterMode = false;
+
+    /* TANGGAL: tampil tanggal-bulan-tahun (dd-mm-yyyy), database tetap yyyy-mm-dd */
+    const MSG_TGL = 'Tanggal tidak valid! Gunakan format tanggal-bulan-tahun, contoh 25-11-2026.';
+    const tampilTgl = iso => /^\d{4}-\d{2}-\d{2}/.test(iso || '') ? `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(0, 4)}` : (iso || '');
+    function isoTgl(s) {
+      const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(s).trim()); if (!m) return null;
+      const d = new Date(+m[3], +m[2] - 1, +m[1]); if (d.getFullYear() != +m[3] || d.getMonth() != +m[2] - 1 || d.getDate() != +m[1]) return null;
+      return `${m[3]}-${m[2]}-${m[1]}`
+    }
+    $$('.tglw').forEach(w => {
+      const tx = w.querySelector('input[type=text]'), nat = w.querySelector('.tglnat');
+      tx.oninput = () => { const g = tx.value.replace(/\D/g, '').slice(0, 8); tx.value = g.length > 4 ? `${g.slice(0, 2)}-${g.slice(2, 4)}-${g.slice(4)}` : g.length > 2 ? `${g.slice(0, 2)}-${g.slice(2)}` : g };
+      w.querySelector('.tglbtn').onclick = () => { nat.value = isoTgl(tx.value) || ''; try { nat.showPicker() } catch (e) { nat.focus() } };
+      nat.onchange = () => { if (nat.value) tx.value = tampilTgl(nat.value) }
+    });
+    const bulanOk = (t, b) => b === 'Semua' || t.tanggal.slice(5, 7) === b;
+    const sum = (a, j) => a.filter(t => t.jenis === j).reduce((s, t) => s + t.nominal, 0);
+
+    async function api(u, m = 'GET', b) {
+      const r = await fetch(u, { method: m, headers: { 'Content-Type': 'application/json' }, body: b ? JSON.stringify(b) : undefined });
+      const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.pesan || 'Terjadi kesalahan'); return d
+    }
+    function toast(t, k = 'ok') {
+      const e = document.createElement('div'); e.className = 'toast ' + k; e.textContent = t; $('#toasts').appendChild(e);
+      setTimeout(() => { e.classList.add('out'); setTimeout(() => e.remove(), 300) }, 3200)
+    }
+    function goyang(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake') }
+
+    function dlg({ judul, isi = '', fields = [], ok = 'OK', warna = 'var(--ungu)', onOk }) {
+      return new Promise(res => {
+        const o = document.createElement('div'); o.className = 'ov';
+        o.innerHTML = `<div class="md"><h3>${judul}</h3>${isi ? `<p class="isi">${esc(isi)}</p>` : ''}${fields.map(f => `<label>${f.label}</label>${f.opts ? `<select id="d_${f.id}">${f.opts.map(x => `<option>${x}</option>`).join('')}</select>` : `<input id="d_${f.id}" type="${f.type || 'text'}" value="${esc(f.value || '')}" autocomplete="off">`}`).join('')}<div class="er"></div><div class="row"><button class="btn" data-x style="background:var(--clear)">Batal</button><button class="btn" data-ok style="background:${warna}">${ok}</button></div></div>`;
+        document.body.appendChild(o); let busy = false;
+        const tutup = v => { o.remove(); document.removeEventListener('keydown', kd); res(v) };
+        const submit = async () => {
+          if (busy) return; busy = true; const v = {}; fields.forEach(f => v[f.id] = o.querySelector('#d_' + f.id).value); let e = null;
+          try { e = onOk ? await onOk(v) : null } catch (x) { e = x.message } busy = false;
+          if (e) { o.querySelector('.er').textContent = e; goyang(o.firstChild); return } tutup(v)
+        };
+        const kd = e => { if (e.key === 'Escape') tutup(null); if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') submit() };
+        document.addEventListener('keydown', kd);
+        o.querySelector('[data-ok]').onclick = submit; o.querySelector('[data-x]').onclick = () => tutup(null);
+        o.onclick = e => { if (e.target === o) tutup(null) }; (o.querySelector('input,select') || o.querySelector('[data-ok]')).focus();
+      })
+    }
+    const yakin = (judul, isi, ok, warna) => dlg({ judul, isi, ok, warna }).then(v => !!v);
+
+    /* ---------- AUTH & LOGIN / REGISTER ---------- */
+    async function init() {
+      try {
+        let res = await api('/api/me');
+        if (res.login) { mulai(); }
+      } catch (e) { }
+      $('#pin').focus();
+    }
+
+    async function handleAuth() {
+      const nama = $('#inputNama').value.trim();
+      const pin = $('#pin').value.trim();
+      if (!nama || !pin) { toast('Nama dan PIN wajib diisi!', 'warn'); goyang($('#lcard')); return; }
+
+      if (isRegisterMode) {
+        const pertanyaan = $('#inputTanya').value.trim();
+        const jawaban = $('#inputJawab').value.trim();
+        if (!pertanyaan || !jawaban) { toast('Pertanyaan dan jawaban keamanan wajib diisi!', 'warn'); goyang($('#lcard')); return; }
+        try {
+          await api('/api/register', 'POST', { nama, pin, pertanyaan, jawaban });
+          toast('Pendaftaran berhasil! Silakan masuk.');
+          toggleAuthMode();
+        } catch (e) {
+          toast(e.message, 'err'); goyang($('#lcard'));
+        }
+      } else {
+        try {
+          await api('/api/login', 'POST', { nama, pin });
+          $('#pin').value = '';
+          mulai();
+        } catch (e) {
+          toast(e.message, 'err'); $('#pin').value = ''; goyang($('#lcard')); $('#pin').focus();
+        }
+      }
+    }
+
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      $('#authTitle').textContent = isRegisterMode ? 'Daftar Akun Baru' : 'Masuk';
+      $('#authSub').textContent = isRegisterMode ? 'Buat akun DompetKu milikmu' : 'Masukkan nama pengguna dan PIN kamu';
+      $('#bMasuk').textContent = isRegisterMode ? 'Daftar Sekarang' : 'Buka Aplikasi';
+      $('#authSwitchText').textContent = isRegisterMode ? 'Sudah punya akun?' : 'Belum punya akun?';
+      $('#authSwitchBtn').textContent = isRegisterMode ? 'Masuk di sini' : 'Daftar di sini';
+      $('#extraRegister').classList.toggle('hidden', !isRegisterMode);
+      $('#pin').value = '';
+    }
+
+    $('#bMasuk').onclick = handleAuth;
+    $('#pin').onkeydown = e => { if (e.key === 'Enter') handleAuth(); };
+    $('#authSwitchBtn').onclick = toggleAuthMode;
+
+    $('#mata').onclick = () => { const p = $('#pin'); p.type = p.type === 'password' ? 'text' : 'password' };
+
+    $('#lupa').onclick = async () => {
+      const nama = $('#inputNama').value.trim();
+      if (!nama) { toast('Masukkan Nama Pengguna terlebih dahulu pada form di atas!', 'warn'); $('#inputNama').focus(); return; }
+      let tanya = '';
+      try { tanya = (await api('/api/pertanyaan?nama=' + encodeURIComponent(nama))).tanya }
+      catch (e) { toast(e.message, 'err'); goyang($('#lcard')); return; }
+
+      const a = await dlg({
+        judul: '🔑 Pemulihan PIN', isi: 'Pertanyaan: ' + tanya, fields: [{ id: 'jawab', label: 'Masukkan Jawaban Keamanan:' }], ok: 'Lanjut',
+        onOk: async v => { await api('/api/lupa', 'POST', { nama, jawab: v.jawab }) }
+      });
+      if (!a) return;
+      const b = await dlg({
+        judul: 'Reset PIN', fields: [{ id: 'pin', label: 'Masukkan PIN Baru (4 Digit):', type: 'password' }], ok: 'Simpan PIN',
+        onOk: async v => { await api('/api/lupa', 'POST', { nama, jawab: a.jawab, pin_baru: v.pin }) }
+      });
+      if (b) toast('PIN berhasil diubah! Silakan masuk dengan PIN baru.')
+    };
+
+    async function mulai() {
+      ME = await api('/api/me');
+      renderNama();
+      $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); tampil('beranda'); cekDb(); await muatTab(); await muat()
+    }
+
+    $('#bOut').onclick = async () => {
+      if (!await yakin('Konfirmasi Log Out', 'Apakah kamu yakin ingin keluar akun?', 'Ya, Keluar', 'var(--keluar)')) return;
+      await api('/api/logout', 'POST'); $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#pin').focus();
+    };
+
+    /* ---------- NAMA / STATUS / NAVIGASI ---------- */
+    function renderNama() {
+      const n = ME.nama || 'Pengguna';
+      $('#sapa').textContent = `Halo, ${pt(n, 28)} 👋`;
+      $('#nmTop').textContent = pt(n, 24); $('#nmBig').textContent = n;
+      [['#avTop', 16], ['#avBig', 28]].forEach(([s, f]) => { $(s).textContent = ini(n); $(s).style.fontSize = f + 'px' })
+    }
+    async function cekDb() { const d = await api('/api/status'); $('#stTop').textContent = $('#stSet').textContent = d.teks; $('#dbNama').textContent = d.db }
+    $('#bCek').onclick = cekDb;
+    $('#bNama').onclick = async () => {
+      const v = await dlg({
+        judul: 'Pengaturan Profil', fields: [{ id: 'nama', label: 'Masukkan nama baru:', value: ME.nama }], ok: 'Simpan',
+        onOk: async v => { ME.nama = (await api('/api/nama', 'POST', { nama: v.nama })).nama; renderNama() }
+      }); if (v) toast('Nama pengguna berhasil diperbarui!')
+    };
+    $('#who').onclick = $('#avTop').onclick = () => tampil('pengaturan');
+    function tampil(p) {
+      $$('.page').forEach(e => e.classList.toggle('on', e.id === 'p-' + p));
+      $$('#side nav button').forEach(b => b.classList.toggle('on', b.dataset.p === p)); if (p === 'beranda') animChart()
+    }
+    $$('#side nav button').forEach(b => b.onclick = () => tampil(b.dataset.p)); $('#bLihat').onclick = () => tampil('transaksi');
+    $('#bell').onclick = () => toast($('#nJudul').textContent + ' — ' + $('#nIsi').textContent, $('#emot').textContent === '😢' ? 'warn' : 'ok');
+
+    /* ---------- DATA TRANSAKSI & GRAFIK (Sama seperti aslimu) ---------- */
+    async function muat() { try { S.trx = (await api('/api/transaksi')).data } catch (e) { toast(e.message, 'err'); S.trx = [] } renderSemua() }
+    function renderSemua() { ringkas(); animChart(); renderKal(); renderHari(); renderTabel() }
+    function hitung(el, to) {
+      const from = +el.dataset.v || 0; el.dataset.v = to; const t0 = performance.now();
+      (function f(t) { const p = Math.min(1, (t - t0) / 600); el.textContent = rp(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f) })(t0)
+    }
+    function ringkas() {
+      const d = S.trx.filter(t => bulanOk(t, S.per)), m = sum(d, 'Pemasukan'), k = sum(d, 'Pengeluaran');
+      const tb = (S.tab || []).filter(t => bulanOk(t, S.per)), tr = tb.filter(t => t.jenis === 'Tarik').reduce((a, t) => a + t.nominal, 0), se = tb.filter(t => t.jenis === 'Setor').reduce((a, t) => a + t.nominal, 0), s = m - k + tr - se, b = s < 100000;
+      $('#vTarikNote').textContent = (tr || se) ? `💡 Total Saldo sudah memperhitungkan tabungan: setoran -${rp(se)}, penarikan +${rp(tr)}.` : '';
+      hitung($('#vSaldo'), s); hitung($('#vMasuk'), m); hitung($('#vKeluar'), k);
+      $('#emot').textContent = b ? '😢' : '😊'; $('#nJudul').textContent = b ? 'Saldo kamu menipis' : 'Keuanganmu sehat';
+      $('#nIsi').textContent = b ? `Saldo ${rp(s)} di bawah Rp 100.000. Yuk lebih hemat.` : `Saldo ${rp(s)} masih di atas Rp 100.000. Pertahankan ya!`
+    }
+    const opsBulan = '<option value="Semua">Semua</option>' + BLN.map((b, i) => `<option value="${p2(i + 1)}">${p2(i + 1)} (${b})</option>`).join('');
+    $('#fBulan').innerHTML = $('#periode').innerHTML = opsBulan;
+    $('#periode').onchange = e => { S.per = e.target.value; ringkas() };
+
+    const CH = { h: null, geo: null, ds: [], per: {}, raf: 0 };
+    function animChart() {
+      cancelAnimationFrame(CH.raf); const t0 = performance.now();
+      (function f(t) { const p = Math.min(1, (t - t0) / 900); gambarChart(1 - Math.pow(1 - p, 3)); if (p < 1) CH.raf = requestAnimationFrame(f) })(t0)
+    }
+    function gambarChart(prog = 1) {
+      const cv = $('#chart'), W = cv.parentElement.clientWidth, H = cv.parentElement.clientHeight; if (!W) return;
+      const dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const per = {}; S.trx.forEach(t => { (per[t.tanggal] ??= { m: 0, k: 0 })[t.jenis === 'Pemasukan' ? 'm' : 'k'] += t.nominal });
+      const ds = Object.keys(per).sort(); CH.ds = ds; CH.per = per;
+      if (!ds.length) { c.fillStyle = cs('--muted'); c.font = '13px Segoe UI'; c.textAlign = 'center'; c.fillText('Belum ada data transaksi untuk ditampilkan pada grafik', W / 2, H / 2); return }
+      const L = 70, R = 16, T = 12, B = 46, w = W - L - R, h = H - T - B, mx = Math.max(1, ...ds.map(d => Math.max(per[d].m, per[d].k))) * 1.12;
+      const X = i => L + (ds.length > 1 ? i * w / (ds.length - 1) : w / 2), Y = v => T + h - v / mx * h; CH.geo = { L, w, n: ds.length, X };
+      c.font = '11px Segoe UI'; c.fillStyle = cs('--axis'); c.strokeStyle = cs('--grid'); c.lineWidth = 1; c.textAlign = 'right'; c.setLineDash([4, 4]);
+      for (let i = 0; i <= 5; i++) { const v = mx * i / 5, y = Y(v); c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke(); c.fillText(Math.round(v).toLocaleString('id-ID'), L - 8, y + 4) }
+      c.setLineDash([]); const step = Math.max(1, Math.ceil(ds.length / Math.max(1, Math.floor(w / 80))));
+      ds.forEach((d, i) => { if (i % step) return; c.save(); c.translate(X(i), H - B + 16); c.rotate(-.26); c.textAlign = 'right'; c.fillText(tampilTgl(d), 0, 0); c.restore() });
+      c.save(); c.beginPath(); c.rect(0, 0, L + (w + R) * prog, H); c.clip();
+      [['m', cs('--line')], ['k', KELUAR]].forEach(([k, col]) => {
+        const P = ds.map((d, i) => [X(i), Y(per[d][k])]); c.strokeStyle = col; c.lineWidth = 2.6; c.lineJoin = 'round'; c.beginPath(); c.moveTo(...P[0]);
+        if (P.length >= 3) for (let i = 0; i < P.length - 1; i++) {
+          const a = P[i - 1] || P[i], b = P[i], d = P[i + 1], e = P[i + 2] || d, m = T + h;
+          c.bezierCurveTo(b[0] + (d[0] - a[0]) / 6, Math.min(m, b[1] + (d[1] - a[1]) / 6), d[0] - (e[0] - b[0]) / 6, Math.min(m, d[1] - (e[1] - b[1]) / 6), d[0], d[1])
+        }
+        else P.forEach(p => c.lineTo(...p)); c.stroke();
+        { const g = c.createLinearGradient(0, T, 0, T + h); g.addColorStop(0, col + '40'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.lineTo(P[P.length - 1][0], T + h); c.lineTo(P[0][0], T + h); c.closePath(); c.fill() }
+        P.forEach((p, i) => { c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], CH.h === i ? 6 : 3.8, 0, 7); c.fill() })
+      });
+      c.restore();
+      if (CH.h != null && CH.h < ds.length) { c.strokeStyle = cs('--muted'); c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(CH.h), T); c.lineTo(X(CH.h), T + h); c.stroke() }
+    }
+    $('#chart').onmousemove = e => {
+      const g = CH.geo; if (!g) return; const r = e.target.getBoundingClientRect(), x = e.clientX - r.left;
+      const i = g.n > 1 ? Math.max(0, Math.min(g.n - 1, Math.round((x - g.L) / (g.w / (g.n - 1))))) : 0; CH.h = i; gambarChart(1);
+      const d = CH.ds[i], v = CH.per[d], tip = $('#tip'); tip.innerHTML = `<b>${tampilTgl(d)}</b><br>Pemasukan: ${rp(v.m)}<br>Pengeluaran: ${rp(v.k)}`;
+      tip.style.opacity = 1; tip.style.left = Math.min(g.X(i) + 12, r.width - 170) + 'px'; tip.style.top = Math.max(4, e.clientY - r.top - 60) + 'px'
+    };
+    $('#chart').onmouseleave = () => { CH.h = null; $('#tip').style.opacity = 0; gambarChart(1) };
+    addEventListener('resize', () => gambarChart(1));
+
+    function renderKal() {
+      const { y, m } = S.cal, awal = new Date(y, m, 1).getDay(), jml = new Date(y, m + 1, 0).getDate(), per = {};
+      S.trx.forEach(t => (per[t.tanggal] ??= new Set()).add(t.jenis));
+      $('#kJudul').textContent = new Date(y, m).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      let h = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map(d => `<b>${d}</b>`).join('') + '<i></i>'.repeat(awal);
+      for (let d = 1; d <= jml; d++) {
+        const k = fmt(y, m, d), s = per[k], cls = s ? (s.size > 1 ? 'campur' : s.has('Pemasukan') ? 'masuk' : 'keluar') : '';
+        h += `<button class="hari ${cls} ${k === S.tgl ? 'pilih' : ''} ${k === HARI ? 'ini' : ''}" data-t="${k}">${d}</button>`
+      }
+      $('#kGrid').innerHTML = h
+    }
+    $('#kGrid').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.tgl = b.dataset.t; renderKal(); renderHari() };
+    const geser = n => { S.cal.m += n; if (S.cal.m < 0) { S.cal.m = 11; S.cal.y-- } if (S.cal.m > 11) { S.cal.m = 0; S.cal.y++ } renderKal() };
+    $('#kPrev').onclick = () => geser(-1); $('#kNext').onclick = () => geser(1);
+    function renderHari() {
+      const d = S.trx.filter(t => t.tanggal === S.tgl);
+      $('#hJudul').textContent = S.tgl === HARI ? 'Transaksi Hari Ini' : 'Transaksi ' + tampilTgl(S.tgl); $('#hJml').textContent = `(${d.length})`;
+      $('#hl').innerHTML = d.length ? d.map(t => {
+        const m = t.jenis === 'Pemasukan', w = m ? MASUK : KELUAR;
+        return `<div class="item" data-id="${t.id}"><i style="background:${w}">${m ? '↑' : '↓'}</i><div><b style="font-size:13px">${esc(pt(t.kategori, 22))}</b><small>${esc(t.keterangan || t.jenis)}</small></div><em style="color:${w}">${m ? '+' : '-'}${Math.round(t.nominal).toLocaleString('id-ID')}</em></div>`
+      }).join('')
+        : '<p style="color:var(--muted);font-style:italic;font-size:12px;padding:8px 0">Belum ada transaksi di tanggal ini</p>'
+    }
+    $('#hl').onclick = e => { const i = e.target.closest('[data-id]'); if (i) { tampil('transaksi'); pilih(+i.dataset.id) } };
+
+    function renderTabel() {
+      const q = S.q.toLowerCase(), r = S.trx.filter(t => bulanOk(t, S.bulan) && (!q || t.kategori.toLowerCase().includes(q) || t.keterangan.toLowerCase().includes(q)));
+      $('#tb').innerHTML = r.length ? r.map((t, i) => `<tr data-id="${t.id}" class="${t.id === S.sel ? 'sel' : ''}"><td class="c">${i + 1}</td><td class="c"><span class="bd" style="background:${t.jenis === 'Pemasukan' ? MASUK : KELUAR}">${t.jenis}</span></td><td>${esc(t.kategori)}</td><td class="r">${Math.round(t.nominal).toLocaleString('id-ID')}</td><td class="c">${tampilTgl(t.tanggal)}</td><td>${esc(t.keterangan)}</td></tr>`).join('')
+        : '<tr><td colspan="6" class="c" style="color:var(--muted);padding:24px">Tidak ada transaksi yang cocok</td></tr>'
+    }
+    $('#cari').oninput = e => { S.q = e.target.value.trim(); renderTabel() }; $('#fBulan').onchange = e => { S.bulan = e.target.value; renderTabel() };
+    $('#tb').onclick = e => { const r = e.target.closest('[data-id]'); if (!r) return; const id = +r.dataset.id; S.sel === id ? clearForm() : pilih(id) };
+    function pilih(id) {
+      const t = S.trx.find(x => x.id === id); if (!t) return; S.sel = id;
+      $('#fJenis').value = t.jenis; $('#fKat').value = t.kategori; $('#fNom').value = Math.round(t.nominal) === t.nominal ? t.nominal : String(t.nominal);
+      $('#fTgl').value = tampilTgl(t.tanggal); $('#fKet').value = t.keterangan;
+      $('#editTag').textContent = `✏️ Mengedit transaksi #${id}`; $('#editTag').classList.remove('hidden'); renderTabel()
+    }
+    function clearForm() {
+      S.sel = null;['#fKat', '#fNom', '#fKet'].forEach(s => $(s).value = ''); $('#fJenis').value = 'Pengeluaran';
+      $('#editTag').classList.add('hidden'); renderTabel()
+    }
+    const ambil = () => ({ jenis: $('#fJenis').value, kategori: $('#fKat').value.trim(), nominal: $('#fNom').value.trim(), tanggal: isoTgl($('#fTgl').value), keterangan: $('#fKet').value.trim() });
+    function valid(d) {
+      if (!d.kategori || !d.nominal) { toast('Kategori dan Nominal wajib diisi!', 'warn'); return false }
+      if (isNaN(+d.nominal)) { toast('Nominal harus berupa angka!', 'err'); return false }
+      if (!d.tanggal) { toast(MSG_TGL, 'err'); return false } return true
+    }
+    $('#bSimpan').onclick = async () => {
+      const d = ambil(); if (!valid(d)) return;
+      try { await api('/api/transaksi', 'POST', d); toast('Transaksi berhasil disimpan!'); clearForm(); await muat() } catch (e) { toast(e.message, 'err') }
+    };
+    $('#bUpdate').onclick = async () => {
+      if (S.sel == null) return toast('Pilih dulu data pada tabel yang ingin di-update!', 'warn'); const d = ambil(); if (!valid(d)) return;
+      try { await api('/api/transaksi/' + S.sel, 'PUT', d); toast('Data transaksi berhasil diperbarui!'); clearForm(); await muat() } catch (e) { toast(e.message, 'err') }
+    };
+    $('#bHapus').onclick = async () => {
+      if (S.sel == null) return toast('Pilih dulu data pada tabel yang ingin dihapus!', 'warn');
+      if (!await yakin('Konfirmasi Hapus', 'Apakah kamu yakin ingin menghapus transaksi ini?', 'Hapus', 'var(--keluar)')) return;
+      try { await api('/api/transaksi/' + S.sel, 'DELETE'); toast('Data transaksi berhasil dihapus!'); clearForm(); await muat() } catch (e) { toast(e.message, 'err') }
+    };
+    $('#bClear').onclick = clearForm;
+
+    /* DOMPET ANIMASI LOGIN */
+    const mix = (a, b, t) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), A = h(a), B = h(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join() + ')' };
+    function poli(x1, y1, x2, y2, rtl = 0, rtr = 0, rbr = 0, rbl = 0, seg = 8) {
+      const p = []; const arc = (cx, cy, r, a0, a1, s) => { if (r <= 0) { p.push(s); return } for (let i = 0; i <= seg; i++) { const a = (a0 + (a1 - a0) * i / seg) * Math.PI / 180; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]) } };
+      arc(x1 + rtl, y1 + rtl, rtl, 180, 270, [x1, y1]); arc(x2 - rtr, y1 + rtr, rtr, 270, 360, [x2, y1]); arc(x2 - rbr, y2 - rbr, rbr, 0, 90, [x2, y2]); arc(x1 + rbl, y2 - rbl, rbl, 90, 180, [x1, y2]); return p
+    }
+    function jalur(c, pts) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath() }
+    function gradPoli(c, pts, c1, c2) { const ys = pts.map(p => p[1]), g = c.createLinearGradient(0, Math.min(...ys), 0, Math.max(...ys)); g.addColorStop(0, c1); g.addColorStop(1, c2); c.fillStyle = g; jalur(c, pts); c.fill() }
+    function dompet(c, cx, cy, s, gap, uang = true) {
+      const T = (x, y) => [cx + (x - 354) * s, cy + (y - 356) * s], gw = Math.max(1.5, 9 * s), dot = (p, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill() };
+      const lembar = (px, py, al, w, L, c1, c2) => {
+        const a = al * Math.PI / 180, d = [Math.sin(a), -Math.cos(a)], n = [Math.cos(a), Math.sin(a)], ink = 16, pt = (u, m) => T(px + d[0] * u + n[0] * m, py + d[1] * u + n[1] * m);
+        gradPoli(c, [pt(0, -w / 2), pt(0, w / 2), pt(L, w / 2), pt(L, -w / 2)], c1, c2);
+        c.fillStyle = '#FFF1F9'; jalur(c, [pt(ink, -w / 2 + ink), pt(ink, w / 2 - ink), pt(L - ink, w / 2 - ink), pt(L - ink, -w / 2 + ink)]); c.fill();
+        dot(pt(L - 88, 0), 15 * s, c2);[-1, 1].forEach(si => dot(pt(L - ink - 6, si * (w / 2 - ink - 6)), 19 * s, c1))
+      };
+      gradPoli(c, poli(103, 228, 550, 298, 28, 10, 0, 0).map(p => T(...p)), '#F8B6DA', '#EE9BCB');
+      if (uang) { lembar(330, 373, -14, 170, 305, '#E2C4F5', '#B88BE6'); lembar(210, 373, 45, 193, 330, '#FFD3E8', '#F29BCB') }
+      c.strokeStyle = gap; c.lineWidth = gw; c.lineCap = 'round'; c.beginPath(); c.moveTo(...T(145, 262)); c.lineTo(...T(520, 262)); c.stroke(); c.lineCap = 'butt';
+      const badan = poli(103, 300, 583, 640, 16, 0, 10, 60).map(p => T(...p)); gradPoli(c, badan, '#F3A3CF', '#9B63D4'); jalur(c, badan); c.stroke();
+      const tab = poli(463, 430, 605, 517, 46, 8, 8, 46).map(p => T(...p)); gradPoli(c, tab, '#FBC3E0', '#C98BE0'); jalur(c, tab); c.stroke();
+      dot(T(518, 468), 18 * s, gap)
+    }
+    function kanvas(id, w, h) { const cv = $(id), d = devicePixelRatio || 1; cv.width = w * d; cv.height = h * d; const c = cv.getContext('2d'); c.scale(d, d); return c }
+    function lukisLogo() { dompet(kanvas('#logoCv', 44, 48), 22, 24, .07, cs('--app1')) }
+    function lukisLogin() {
+      const c = kanvas('#illCv', 305, 337), P = '#1A0D38';
+      c.beginPath(); c.roundRect(0, 0, 305, 337, 40); c.clip(); c.fillStyle = P; c.fillRect(0, 0, 305, 337);
+      for (let i = 0; i < 14; i++) { c.fillStyle = mix(P, '#5B2C86', Math.pow(i / 13, 1.3)); c.beginPath(); c.arc(152, 168, 148 - i * 10, 0, 7); c.fill() }
+      for (let i = 0; i < 9; i++) { c.fillStyle = mix(P, '#C27BD0', Math.pow(i / 8, 1.6)); c.beginPath(); c.ellipse(152, 320, 125 - i * 10, 20 - i * 1.6, 0, 0, 7); c.fill() }
+      dompet(c, 152, 168, .5, P);
+      [[67, 44, 12], [245, 60, 9], [115, 18, 7], [260, 232, 8]].forEach(([x, y, r]) => {
+        c.fillStyle = '#F6B0D6'; c.strokeStyle = '#FFD6EA'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke();
+        c.fillStyle = '#C78BDC'; c.beginPath(); c.arc(x, y, r * .68, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = `bold ${Math.max(5, Math.floor(r * .6))}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Rp', x, y)
+      });
+      let sd = 7; const rnd = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+      for (let i = 0; i < 35; i++) { const x = 20 + rnd() * 265, y = 15 + rnd() * 297, z = [1, 1, 2][Math.floor(rnd() * 3)]; c.fillStyle = ['#FFB8DE', '#E8B8FF', '#FFFFFF'][Math.floor(rnd() * 3)]; c.fillRect(x, y, z, z) }
+    }
+
+    /* TABUNGAN & TARGET */
+    S.tab = []; S.tsel = null; S.target = { nominal: 0, nama: '' };
+    async function muatTab() {
+      try { S.tab = (await api('/api/tabungan')).data } catch (e) { S.tab = [] }
+      try { const t = await api('/api/target'); S.target = { nominal: +t.nominal || 0, nama: t.nama || '' } } catch (e) { S.target = { nominal: 0, nama: '' } }
+      renderTab(); ringkas()
+    }
+    function renderTab() {
+      const st = j => S.tab.filter(t => t.jenis === j).reduce((s, t) => s + t.nominal, 0), a = st('Setor'), b = st('Tarik');
+      hitung($('#tTotal'), a - b); hitung($('#tSetor'), a); hitung($('#tTarik'), b);
+      $('#ttb').innerHTML = S.tab.length ? S.tab.map((t, i) => `<tr data-id="${t.id}" class="${t.id === S.tsel ? 'sel' : ''}"><td class="c">${i + 1}</td><td class="c"><span class="bd" style="background:${t.jenis === 'Setor' ? MASUK : KELUAR}">${t.jenis}</span></td><td class="r">${Math.round(t.nominal).toLocaleString('id-ID')}</td><td class="c">${tampilTgl(t.tanggal)}</td><td>${esc(t.keterangan)}</td></tr>`).join('')
+        : '<tr><td colspan="5" class="c" style="color:var(--muted);padding:24px">Belum ada catatan tabungan</td></tr>';
+      renderTarget()
+    }
+    $('#ttb').onclick = e => {
+      const r = e.target.closest('[data-id]'); if (!r) return; const id = +r.dataset.id; if (S.tsel === id) return clearTab();
+      const t = S.tab.find(x => x.id === id); S.tsel = id; $('#tJenis').value = t.jenis; $('#tNom').value = t.nominal; $('#tTgl').value = tampilTgl(t.tanggal); $('#tKet').value = t.keterangan;
+      $('#tEditTag').textContent = `✏️ Mengedit catatan #${id}`; $('#tEditTag').classList.remove('hidden'); renderTab()
+    };
+    function clearTab() { S.tsel = null;['#tNom', '#tKet'].forEach(s => $(s).value = ''); $('#tJenis').value = 'Setor'; $('#tEditTag').classList.add('hidden'); renderTab() }
+    const ambilTab = () => ({ jenis: $('#tJenis').value, nominal: $('#tNom').value.trim(), tanggal: isoTgl($('#tTgl').value), keterangan: $('#tKet').value.trim() });
+    function validTab(d) { if (!d.nominal) { toast('Nominal wajib diisi!', 'warn'); return false } if (isNaN(+d.nominal) || +d.nominal <= 0) { toast('Nominal harus berupa angka lebih dari 0!', 'err'); return false } if (!d.tanggal) { toast(MSG_TGL, 'err'); return false } return true }
+    $('#bTSimpan').onclick = async () => {
+      const d = ambilTab(); if (!validTab(d)) return;
+      try { await api('/api/tabungan', 'POST', d); clearTab(); await muatTab(); if (d.jenis === 'Setor') popupHore(); else toast('Penarikan tabungan tercatat!') } catch (e) { toast(e.message, 'err') }
+    };
+    $('#bTUpdate').onclick = async () => {
+      if (S.tsel == null) return toast('Pilih dulu data pada tabel yang ingin di-update!', 'warn'); const d = ambilTab(); if (!validTab(d)) return;
+      try { await api('/api/tabungan/' + S.tsel, 'PUT', d); toast('Catatan tabungan berhasil diperbarui!'); clearTab(); await muatTab() } catch (e) { toast(e.message, 'err') }
+    };
+    $('#bTHapus').onclick = async () => {
+      if (S.tsel == null) return toast('Pilih dulu data pada tabel yang ingin dihapus!', 'warn');
+      if (!await yakin('Konfirmasi Hapus', 'Apakah kamu yakin ingin menghapus catatan tabungan ini?', 'Hapus', 'var(--keluar)')) return;
+      try { await api('/api/tabungan/' + S.tsel, 'DELETE'); toast('Catatan tabungan berhasil dihapus!'); clearTab(); await muatTab() } catch (e) { toast(e.message, 'err') }
+    };
+    $('#bTClear').onclick = clearTab;
+
+    const angka = s => +String(s).trim().replace(/[^\d.,]/g, '').replace(/\./g, '').replace(',', '.');
+    const IKON_TARGET = '<svg class="ikk"><use href="#ikTarget"/></svg>';
+    const IKON_KANTONG = '<svg class="ikk"><use href="#ikKantong"/></svg>';
+    function infoTab() {
+      const st = j => S.tab.filter(t => t.jenis === j).reduce((s, t) => s + t.nominal, 0), total = st('Setor') - st('Tarik'), T = S.target.nominal || 0;
+      return { total, T, sisa: T - total, p: T ? total / T : 0 }
+    }
+    function renderTarget() {
+      const { total, T, sisa, p } = infoTab(), ada = T > 0, pc = Math.max(0, Math.min(100, p * 100));
+      $('#tgKosong').classList.toggle('hidden', ada); $('#tgIsi').classList.toggle('hidden', !ada); if (!ada) return;
+      $('#tgNama').textContent = S.target.nama || 'Target Menabung'; $('#tgIkon').innerHTML = pc >= 100 ? '🏆' : pc >= 0.8 * 100 ? '🔥' : pc >= 30 ? IKON_KANTONG : IKON_TARGET;
+      $('#tgBar').style.width = pc + '%'; $('#tgTarget').textContent = rp(T); $('#tgTerkumpul').textContent = rp(Math.max(0, total));
+      $('#tgSisa').textContent = sisa > 0 ? rp(sisa) : 'Tercapai 🎉'; $('#tgPersen').textContent = (pc >= 100 ? 100 : Math.floor(pc)) + '%'
+    }
+    async function aturTarget() {
+      const v = await dlg({
+        judul: '🎯 Atur Target Menabung', fields: [{ id: 'nama', label: 'Nama target:', value: S.target.nama }, { id: 'nominal', label: 'Jumlah target (Rp):', value: S.target.nominal ? String(S.target.nominal) : '' }], ok: 'Simpan',
+        onOk: async v => {
+          const n = angka(v.nominal); if (!(n > 0)) return 'Jumlah target harus berupa angka lebih dari 0!';
+          const r = await api('/api/target', 'POST', { nama: v.nama.trim(), nominal: n }); S.target = { nominal: +r.nominal, nama: r.nama || '' }; renderTarget()
+        }
+      }); if (v) toast('Target menabung disimpan! 🎯')
+    }
+    $$('[data-tg=atur]').forEach(b => b.onclick = aturTarget);
+    $('#bTgHapus').onclick = async () => {
+      if (!await yakin('Hapus Target', 'Target menabung akan dihapus.', 'Hapus', 'var(--keluar)')) return;
+      try { await api('/api/target', 'DELETE'); S.target = { nominal: 0, nama: '' }; renderTarget(); toast('Target dihapus') } catch (e) { toast(e.message, 'err') }
+    };
+    function popupHore() {
+      const { total, T, sisa, p } = infoTab(), pc = p * 100, o = document.createElement('div'); o.className = 'ov';
+      o.innerHTML = `<div class="md hore"><div class="ik">🏆</div><h3>Hore! Kamu menabung</h3><p>Terus rajin menabung ya!</p><div class="row"><button class="btn" data-ok style="background:var(--ungu)">OK</button></div></div>`;
+      document.body.appendChild(o);
+      const tutup = () => o.remove(); o.querySelector('[data-ok]').onclick = tutup; o.onclick = e => { if (e.target === o) tutup() };
+    }
+
+    const TEMA_KEY = 'dompetku-tema', mqGelap = matchMedia('(prefers-color-scheme: dark)'), NAMA_TEMA = { terang: 'Terang', gelap: 'Gelap', auto: 'Otomatis' };
+    const bacaTema = () => { try { const t = localStorage.getItem(TEMA_KEY); return NAMA_TEMA[t] ? t : 'auto' } catch (e) { return 'auto' } };
+    function terapkanTema(p = bacaTema()) {
+      const gelap = p === 'gelap' || (p === 'auto' && mqGelap.matches);
+      document.documentElement.dataset.tema = gelap ? 'gelap' : 'terang';
+      $$('#temaPilih button').forEach(b => { const on = b.dataset.t === p; b.classList.toggle('on', on); b.setAttribute('aria-checked', on) });
+      $('#temaInfo').textContent = p === 'auto' ? `Mengikuti pengaturan perangkat (${gelap ? 'gelap 🌙' : 'terang ☀️'}).` : '';
+      lukisLogo(); gambarChart(1)
+    }
+    $$('#temaPilih button').forEach(b => b.onclick = () => {
+      try { localStorage.setItem(TEMA_KEY, b.dataset.t) } catch (e) { }
+      terapkanTema(b.dataset.t); toast(`Tema ${NAMA_TEMA[b.dataset.t]} diterapkan`)
+    });
+
+    $('#fTgl').value = tampilTgl(HARI); $('#tTgl').value = tampilTgl(HARI); lukisLogin(); terapkanTema(); init();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));
+    }
+  </script>
+</body>
+
+</html>
